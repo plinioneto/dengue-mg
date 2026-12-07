@@ -36,8 +36,9 @@ H1 (verificar com a tabela final): correlação entre casos (SINAN) e internaç�
 Ver `README.md`. Testes: `PYTHONPATH=src pytest`.
 
 ## Limitações a ter em mente
-- Os testes de `bronze` exigem DuckDB e PyArrow instalados; foram escritos mas **ainda não executados** (a Sprint 1 foi escrita sem acesso à rede). Rodar `pytest` primeiro e corrigir o que aparecer.
-- A descompactação de .dbc é em Python puro (lenta em arquivos nacionais). Se passar de cerca de 30 minutos por arquivo, trocar por biblioteca nativa mantendo a interface de `dbc.ler_registros`.
+- Os testes exigem DuckDB, PyArrow e dbt-duckdb instalados. Rodar `pytest` antes de qualquer mudança.
+- A descompactação de .dbc é em Python puro (lenta em arquivos nacionais; o maior, SINAN 2024, leva cerca de 21 minutos). Se passar de cerca de 30 minutos por arquivo, trocar por biblioteca nativa mantendo a interface de `dbc.ler_registros`.
+- O FTP do DATASUS às vezes não responde (tempo esgotado), e a execução diária falha nesses dias. Ainda não há nova tentativa automática.
 
 ## Definição de pronto de cada requisito
 Código ou modelo no repositório + teste + o artefato de evidência listado em `docs/backlog.md` salvo em `docs/evidencias/Rn/` (log, relatório ou captura). Esses artefatos alimentam a seção 2 do relatório.
